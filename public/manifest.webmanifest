@@ -1,7 +1,7 @@
 {
-  "name": "Kita-Planner",
+  "name": "Kita-Planer",
   "short_name": "Kita",
-  "description": "Kita-Planner — eigene App.",
+  "description": "Kita-Planer — eigene App.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0e1211",
@@ -31,6 +31,5 @@
       "sizes": "180x180",
       "type": "image/png"
     }
-  ],
-  "_hinweis": "Akzent dieser App: #6fb3d4 — steht in kit/paletten.json"
+  ]
 }
