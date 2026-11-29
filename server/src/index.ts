@@ -142,6 +142,16 @@ app.delete('/api/offers/:id', async (req: Request, res: Response) => {
 if (webRoot) {
   const root = path.resolve(webRoot);
   if (fs.existsSync(path.join(root, 'index.html'))) {
+    /*
+     * Domain-Verifikation fuer die Android-App (TWA). Vor dem Catch-all,
+     * sonst liefert er index.html und Chrome zeigt die Adressleiste.
+     */
+    app.get('/.well-known/assetlinks.json', (_req, res) => {
+      res.type('application/json');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      res.sendFile(path.join(root, '.well-known', 'assetlinks.json'));
+    });
+
     app.use(
       express.static(root, {
         index: false,
