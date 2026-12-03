@@ -5,6 +5,17 @@
 
 @import "tailwindcss";
 
+/*
+ * Dark-Mode an die Klasse `.dark` binden.
+ *
+ * Tailwind 4 nutzt ohne diese Zeile `prefers-color-scheme` — also die
+ * Einstellung des Betriebssystems. Die App schaltet das Thema aber selbst über
+ * die Klasse `dark` am <html>. Folge ohne die Zeile: die Haelfte der
+ * `dark:`-Klassen griff nicht, und dunkelgrauer Text landete auf dem dunklen
+ * Hintergrund (1,27:1 — unlesbar).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-kita-bg: #101312;
   --color-kita-dark: #101312;

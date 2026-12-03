@@ -106,6 +106,18 @@ export const api = {
     };
   },
 
+  /**
+   * Ein Angebot vollstaendig laden — inklusive der eingebetteten Bilder.
+   *
+   * Die Liste (`getOffers`) kommt ohne Bilder, weil die zusammen zweistellige
+   * Megabyte ausmachten und die Bibliothek mehrere Sekunden brauchte. Wer ein
+   * Angebot oeffnet, holt es hier einmal komplett.
+   */
+  getOffer: async (id: string): Promise<SavedOffer> => {
+    const response = await fetchUntilReady(`${API_URL}/offers/${encodeURIComponent(id)}`);
+    return (await parseJsonOrThrow(response, 'offer')) as SavedOffer;
+  },
+
   saveOffer: async (offer: SavedOffer, signal?: AbortSignal): Promise<SavedOffer> => {
     const response = await fetchUntilReady(`${API_URL}/offers`, {
       method: 'POST',

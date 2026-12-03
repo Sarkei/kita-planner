@@ -64,6 +64,33 @@ app.get('/api/offers/meta', async (_req: Request, res: Response) => {
   }
 });
 
+/**
+ * Angebot ohne eingebettete Bilder.
+ *
+ * Ersetzt jedes Base64-Bild durch `null`, damit die Liste klein bleibt. Alles
+ * andere (Titel, Ziele, Material, Schritte, Prompts) bleibt — die Karten in der
+ * Bibliothek brauchen es.
+ *
+ * Ein echtes `http(s)`-Bild bleibt stehen: das ist nur eine URL.
+ */
+function ohneBilder(offer: Record<string, unknown>): Record<string, unknown> {
+  const istEingebettet = (v: unknown): boolean =>
+    typeof v === 'string' && v.startsWith('data:') && v.includes(';base64,');
+
+  const kopie: Record<string, unknown> = { ...offer };
+  if (Array.isArray(kopie.steps)) {
+    kopie.steps = (kopie.steps as Array<Record<string, unknown>>).map((s) =>
+      istEingebettet(s?.imageUrl) ? { ...s, imageUrl: null } : s,
+    );
+  }
+  if (Array.isArray(kopie.kamishibaiScenes)) {
+    kopie.kamishibaiScenes = (kopie.kamishibaiScenes as Array<Record<string, unknown>>).map((s) =>
+      istEingebettet(s?.imageUrl) ? { ...s, imageUrl: null } : s,
+    );
+  }
+  return kopie;
+}
+
 app.get('/api/offers', async (req: Request, res: Response) => {
   try {
     const page = Math.max(1, parseInt(String(req.query.page), 10) || 1);
@@ -84,7 +111,20 @@ app.get('/api/offers', async (req: Request, res: Response) => {
     ]);
 
     const total = countResult.rows[0].c as number;
-    const offers = (dataResult.rows as Array<{ data: unknown }>).map((row) => row.data);
+    /*
+     * Bilder NICHT mitliefern.
+     *
+     * Die Angebote tragen ihre Bilder als Base64 im Feld (`imageUrl` in den
+     * Schritten und Szenen). Ein Angebot kommt damit auf 2–7 MB; bei 24
+     * Eintraegen pro Seite waren das 14 MB und ueber 5 Sekunden Ladezeit fuer
+     * eine Liste, die nur Titel und Datum zeigt.
+     *
+     * Die Liste bekommt deshalb nur, was sie anzeigt. Das vollstaendige Angebot
+     * holt die App ueber `/api/offers/:id`, sobald jemand es oeffnet.
+     */
+    const offers = (dataResult.rows as Array<{ data: unknown }>).map((row) =>
+      ohneBilder(row.data as Record<string, unknown>),
+    );
 
     res.json({
       offers,
@@ -92,6 +132,21 @@ app.get('/api/offers', async (req: Request, res: Response) => {
       page,
       totalPages: Math.max(1, Math.ceil(total / limit)),
     });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+/** Ein Angebot vollstaendig — inklusive der eingebetteten Bilder. */
+app.get('/api/offers/:id', async (req: Request, res: Response) => {
+  try {
+    const result = await query('SELECT data FROM offers WHERE offer_id = $1', [req.params.id]);
+    if (!result.rows.length) {
+      res.status(404).json({ error: 'Angebot nicht gefunden' });
+      return;
+    }
+    res.json(result.rows[0].data);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Internal server error' });
@@ -152,10 +207,41 @@ if (webRoot) {
       res.sendFile(path.join(root, '.well-known', 'assetlinks.json'));
     });
 
+    /*
+     * Cache-Regeln, die alte Staende aussperren.
+     *
+     * `index.html` und `sw.js` duerfen NIE aus dem Cache kommen — sonst zeigt
+     * der Browser nach einem Deploy weiter die alte Fassung (genau das war
+     * passiert: Zaehler und Route aus einer Wochen alten Version). Die Dateien
+     * mit Hash im Namen (`index-fSy_2FZX.js`) duerfen dagegen lange liegen:
+     * ihr Name aendert sich mit jedem Build.
+     */
     app.use(
       express.static(root, {
         index: false,
-        maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0,
+        setHeaders: (res, pfad) => {
+          const name = path.basename(pfad);
+          /*
+           * Vite haengt einen Hash aus Buchstaben und Ziffern an
+           * (`index-4enoHvda.js`), nicht Hex. Wer nur Hex prueft, laesst auch
+           * die gehashten Buendel ohne Cache — dann laedt jeder Aufruf alles
+           * neu. Das Muster deckt beide Formen ab.
+           */
+          const gehasht = /[-.][A-Za-z0-9_-]{8,}\.(js|css)$/.test(name);
+          const ohneCache =
+            name === 'index.html' ||
+            name === 'sw.js' ||
+            name.endsWith('.webmanifest') ||
+            !gehasht; // kein Hash im Namen -> nicht cachen
+
+          if (ohneCache) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+          } else {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          }
+        },
       }),
     );
     app.get('*', (req: Request, res: Response, next) => {
@@ -167,6 +253,8 @@ if (webRoot) {
         next();
         return;
       }
+      // Die App-Huelle nie cachen — sie verweist auf das aktuelle Buendel.
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       res.sendFile(path.join(root, 'index.html'), (err) => {
         if (err) next(err);
       });

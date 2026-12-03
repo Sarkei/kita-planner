@@ -4,9 +4,10 @@ import Layout from './components/Layout';
 import OfferForm from './components/OfferForm';
 import OfferDisplay from './components/OfferDisplay';
 import Library from './components/Library';
+import Malvorlagen from './components/Malvorlagen';
 import { ConfirmProvider } from './components/Confirm';
 import { ToastProvider, useToasts } from './src/components/Toasts';
-import { generateOfferText, generateIllustration, getApiUsage, API_DAILY_LIMIT, describeGenerationError, refreshAiStatus } from './services/mistralService';
+import { generateOfferText, generateIllustration, describeGenerationError, refreshAiStatus } from './services/mistralService';
 import { api } from './services/api';
 import { OfferInput, OfferData, SavedOffer, OfferCategory } from './types';
 
@@ -107,7 +108,6 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
   const [currentOffer, setCurrentOffer] = useState<OfferData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationProgress, setGenerationProgress] = useState("");
-  const [apiUsage, setApiUsage] = useState(getApiUsage());
   const isCancelledRef = useRef(false);
 
   // Saving State
@@ -117,9 +117,6 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
   /** Erst true nach erstem erfolgreichen Speichern / wenn Angebot aus Bibliothek — steuert Autosave. */
   const librarySyncedRef = useRef(false);
 
-  const updateApiUsage = () => {
-    setApiUsage(getApiUsage());
-  };
   const toasts = useToasts();
 
   /** Einmal beim Start klären, ob der Server einen Mistral-Schlüssel hat. */
@@ -153,7 +150,7 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
       const partialOffer = await generateOfferText(input);
       if (isCancelledRef.current) return;
 
-      updateApiUsage();
+
       
       let fullOffer: OfferData = {
         id: generateId(),
@@ -183,7 +180,7 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
             } catch (e) {
                 console.error(`Failed to generate image for scene ${i}`, e);
             } finally {
-                updateApiUsage();
+
                 // Small delay to be nice to the API and avoid rate limits
                 await new Promise(resolve => setTimeout(resolve, 500));
             }
@@ -207,7 +204,7 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
                 } catch (e) {
                     console.error(`Failed to generate image for step ${i}`, e);
                 } finally {
-                    updateApiUsage();
+
                     await new Promise(resolve => setTimeout(resolve, 500));
                 }
             }
@@ -276,10 +273,26 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
     }
   };
 
+  /**
+   * Aus der Bibliothek geoeffnet — dann soll der Zurueck-Knopf auch dorthin
+   * fuehren, nicht ins Formular. Vorher stand dort immer „Zurueck zum
+   * Formular", was wie ein Sprung in den Generator wirkte.
+   */
+  const [ausBibliothek, setAusBibliothek] = useState(false);
+
   const handleSelectFromLibrary = (offer: SavedOffer) => {
     librarySyncedRef.current = true;
+    setAusBibliothek(true);
     setCurrentOffer(offer);
     navigate('/angebot');
+    void (async () => {
+      try {
+        const voll = await api.getOffer(offer.id);
+        setCurrentOffer((jetzt) => (jetzt && jetzt.id === offer.id ? (voll as OfferData) : jetzt));
+      } catch {
+        /* Ohne Bilder weiterarbeiten — alles andere ist schon da. */
+      }
+    })();
   };
 
   /** Nachbearbeitung im Angebot: debounced Speichern in die Bibliothek. */
@@ -311,7 +324,7 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
         updatedOffer.steps[index].imageUrl = url;
         setCurrentOffer(updatedOffer);
     }
-    updateApiUsage();
+
     return url;
   };
 
@@ -325,12 +338,12 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
         }
         setCurrentOffer(updatedOffer);
     }
-    updateApiUsage();
+
     return url;
   };
 
   return (
-    <Layout isDarkMode={isDarkMode} toggleTheme={toggleTheme} apiUsage={apiUsage} apiLimit={API_DAILY_LIMIT}>
+    <Layout isDarkMode={isDarkMode} toggleTheme={toggleTheme}>
       <GenerationModal isOpen={isGenerating} progress={generationProgress} onCancel={handleCancelGeneration} />
       <SavingModal isOpen={isSaving} progress={saveProgress} onCancel={handleCancelSave} />
       <Routes>
@@ -341,11 +354,11 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
         <Route path="/angebot" element={
             currentOffer ? (
               <div className="relative animate-fade-in">
-                <button 
-                    onClick={() => navigate('/')}
-                    className="mb-6 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 flex items-center gap-2 transition-colors"
+                <button
+                    onClick={() => navigate(ausBibliothek ? '/bibliothek' : '/')}
+                    className="mb-6 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-orange-500 dark:hover:text-orange-400 flex items-center gap-2 transition-colors"
                 >
-                    ← Zurück zum Formular
+                    ← {ausBibliothek ? 'Zurück zur Bibliothek' : 'Zurück zum Formular'}
                 </button>
                 <OfferDisplay 
                     offer={currentOffer} 
@@ -367,6 +380,8 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
             onSelect={handleSelectFromLibrary} 
           />
         } />
+
+        <Route path="/malvorlagen" element={<Malvorlagen />} />
       </Routes>
     </Layout>
   );
