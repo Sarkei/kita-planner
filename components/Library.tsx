@@ -413,11 +413,11 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
                     month: '2-digit',
                     year: 'numeric',
                   })}
-                  <span className="text-xs text-slate-400 dark:text-slate-500">
+                  <span className="text-xs text-slate-400 dark:text-slate-400">
                     · {getSeasonYearLabelFromTimestamp(offer.savedAt)}
                   </span>
                 </div>
-                <div className="pl-6 text-slate-400 dark:text-slate-500 text-xs flex justify-between gap-2">
+                <div className="pl-6 text-slate-400 dark:text-slate-400 text-xs flex justify-between gap-2">
                   <span className="truncate">{offer.input?.targetGroup ?? '–'}</span>
                   <span className="shrink-0">{offer.input?.duration ?? '–'}</span>
                 </div>
