@@ -1,14 +1,24 @@
 <!DOCTYPE html>
-<html lang="de" class="dark">
+<html lang="de" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--
+      Thema vor dem ersten Bild setzen, sonst blitzt kurz das helle Design auf.
+      Der Schlüssel gehört zu `useTheme` in AppShell ('design.theme').
+    -->
+    <script>
+      try {
+        var t = localStorage.getItem('design.theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {}
+    </script>
     <!-- Statusleiste in der Hintergrundfarbe, nicht im Akzent -->
-    <meta name="theme-color" content="#101312" />
+    <meta name="theme-color" content="#0d1316" />
     <title>Kita-Planer AI</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-kita-bg dark:bg-kita-dark text-slate-800 dark:text-slate-100">
+  <body class="bg-surface text-ink">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

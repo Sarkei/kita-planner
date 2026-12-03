@@ -36,11 +36,11 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-kita-cardDark rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-700 p-6 md:p-10 relative overflow-hidden transition-colors">
-      
-      <div className="relative z-10 mb-8">
-        <h2 className="text-3xl font-bold text-slate-800 dark:text-white mb-2">Neues Angebot</h2>
-        <p className="text-slate-500 dark:text-slate-400">Lass die KI ein kreatives pädagogisches Konzept erstellen.</p>
+    <section className="app-hero">
+      <div className="mb-8">
+        <p className="app-eyebrow">Angebot erstellen</p>
+        <h1 className="app-title">Neues Angebot</h1>
+        <p className="app-lede">Lass die KI ein kreatives pädagogisches Konzept erstellen.</p>
       </div>
       
       <form onSubmit={(e) => { e.preventDefault(); onSubmit(formData); }} className="space-y-8 relative z-10">
@@ -182,9 +182,9 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
             type="submit"
             disabled={isGenerating}
             className={`
-                w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg shadow-orange-500/30 transition-all transform hover:-translate-y-1
+                w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg shadow-accent/25 transition-all transform hover:-translate-y-1
                 flex items-center justify-center gap-3
-                ${isGenerating ? 'bg-slate-400 dark:bg-slate-600 cursor-not-allowed shadow-none' : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700'}
+                ${isGenerating ? 'bg-slate-400 dark:bg-slate-600 cursor-not-allowed shadow-none' : 'bg-accent hover:bg-accent-hover'}
             `}
             >
             {isGenerating ? (
@@ -203,7 +203,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
             </button>
         </div>
       </form>
-    </div>
+    </section>
   );
 };
 

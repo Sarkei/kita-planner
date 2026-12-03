@@ -125,24 +125,25 @@ const Malvorlagen: React.FC = () => {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold font-hand text-slate-800 dark:text-slate-100 mb-2">
+        <p className="app-eyebrow">Zum Ausdrucken</p>
+        <h1 className="app-title mb-2">
           Malvorlagen
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="app-lede">
           Fertige Vorlagen zum Ausdrucken — Buchstaben und Zahlen zum Nachspuren, Rechenzeilen,
           Tiere, Feste und Alltag. Alles liegt in der App, nichts wird geladen.
         </p>
       </div>
 
       {/* Filter */}
-      <div className="bg-white dark:bg-kita-cardDark rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6">
+      <div className="bg-white dark:bg-surface rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6">
         <div className="flex flex-wrap gap-2 mb-3">
           <button
             type="button"
             onClick={() => setKategorie('alle')}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
               kategorie === 'alle'
-                ? 'bg-orange-500 text-white'
+                ? 'bg-accent text-on-accent'
                 : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
@@ -155,7 +156,7 @@ const Malvorlagen: React.FC = () => {
               onClick={() => setKategorie(k)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 kategorie === k
-                  ? 'bg-orange-500 text-white'
+                  ? 'bg-accent text-on-accent'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
@@ -170,14 +171,14 @@ const Malvorlagen: React.FC = () => {
             value={suche}
             onChange={(e) => setSuche(e.target.value)}
             placeholder="Vorlage suchen — z. B. Nikolaus, Katze, Plus, Zahl 3"
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-orange-400"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-accent"
           />
         </div>
       </div>
 
       {/* Auswahl-Leiste */}
       {gewaehlt.length > 0 && (
-        <div className="sticky top-2 z-10 mb-4 flex items-center justify-between gap-3 rounded-2xl bg-orange-500 px-4 py-2.5 text-white shadow-lg">
+        <div className="sticky top-2 z-10 mb-4 flex items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-2.5 text-on-accent shadow-lg">
           <span className="text-sm font-semibold">{gewaehlt.length} Vorlage(n) gewählt</span>
           <div className="flex items-center gap-2">
             <button
@@ -191,7 +192,7 @@ const Malvorlagen: React.FC = () => {
               type="button"
               onClick={ladeAuswahl}
               disabled={laeuft}
-              className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-orange-600 disabled:opacity-60"
+              className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-accent-ink disabled:opacity-60"
             >
               <Download size={13} /> Als PDF
             </button>
@@ -211,16 +212,16 @@ const Malvorlagen: React.FC = () => {
             return (
               <div
                 key={v.id}
-                className={`group relative flex flex-col rounded-2xl border bg-white dark:bg-kita-cardDark p-3 transition-all ${
+                className={`group relative flex flex-col rounded-2xl border bg-white dark:bg-surface p-3 transition-all ${
                   aktiv
-                    ? 'border-orange-400 ring-2 ring-orange-400/40'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-orange-300'
+                    ? 'border-accent ring-2 ring-accent/40'
+                    : 'border-slate-200 dark:border-slate-800 hover:border-accent'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => umschalten(v.id)}
-                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-orange-500"
+                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-accent"
                   aria-label={aktiv ? 'Auswahl entfernen' : 'Auswählen'}
                 >
                   {aktiv ? '✓' : ''}
@@ -241,14 +242,14 @@ const Malvorlagen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => ladeEinzeln(v)}
-                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-orange-100 dark:hover:bg-orange-500/10 hover:text-orange-600"
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
                   >
                     <Download size={12} /> PDF
                   </button>
                   <button
                     type="button"
                     onClick={() => druckeEinzeln(v)}
-                    className="flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-orange-100 dark:hover:bg-orange-500/10 hover:text-orange-600"
+                    className="flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
                     aria-label="Drucken"
                   >
                     <Printer size={12} />

@@ -1,75 +1,48 @@
+/**
+ * Kita-Planer: Seitenaufbau.
+ *
+ * Nutzt das **gemeinsame Gerüst** (`AppShell` + `geruest.css` aus dem
+ * Design-System) statt eines eigenen Kopfes. Damit sieht die App aus wie die
+ * anderen: Portfolio-Kopfzeile, zwei Grautöne, Akzentfarbe aus der Palette.
+ *
+ * Vorher stand hier ein eigener Aufbau mit fester Orange-Farbe (85
+ * `orange-*`-Klassen) — das war die alte Designsprache und passte nicht mehr zu
+ * den übrigen Apps.
+ *
+ * Farben kommen ausschließlich aus `design/farben.css`, das der Kit-Generator
+ * aus `kit/paletten.json` schreibt (Kita: Himmelblau #6fb3d4). Das Thema
+ * (hell/dunkel) verwaltet `AppShell` selbst über `useTheme`.
+ */
+
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { PlusCircle, Library, Sun, Moon, BookOpen, Paintbrush } from 'lucide-react';
+import { AppShell } from '../design/AppShell';
+
+/** Die Navigationspunkte der App. */
+const PUNKTE = [
+  { id: 'generator', label: 'Generator' },
+  { id: 'bibliothek', label: 'Bibliothek' },
+  { id: 'malvorlagen', label: 'Malvorlagen' },
+];
 
 interface LayoutProps {
   children: React.ReactNode;
-  isDarkMode: boolean;
-  toggleTheme: () => void;
+  /** Aktiver Navigationspunkt (generator / bibliothek / malvorlagen). */
+  aktiv: string;
+  onNavigate: (id: string) => void;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children, isDarkMode, toggleTheme }) => {
-  const location = useLocation();
-
-  const NavTab = ({ to, icon: Icon, label }: { to: string, icon: any, label: string }) => {
-    const isActive = location.pathname === to;
-    return (
-      <Link 
-        to={to} 
-        className={`flex items-center gap-2 px-6 py-3 rounded-t-xl font-medium transition-all duration-200 border-b-2 ${
-          isActive 
-            ? 'bg-white dark:bg-slate-800/50 text-orange-600 dark:text-orange-400 border-orange-500' 
-            : 'text-slate-500 dark:text-slate-300 hover:text-slate-700 dark:hover:text-white border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/30'
-        }`}
-      >
-        <Icon size={18} className={isActive ? "text-orange-500" : ""} />
-        <span>{label}</span>
-      </Link>
-    );
-  };
-
-  return (
-    <div className="min-h-screen flex flex-col bg-kita-bg dark:bg-kita-dark transition-colors duration-300 font-sans text-slate-800 dark:text-slate-100">
-      
-      {/* Top Header */}
-      <header className="h-16 bg-white dark:bg-kita-cardDark border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 md:px-8 shrink-0 z-30 sticky top-0 shadow-sm">
-         <div className="flex items-center gap-3">
-             <div className="p-2 bg-orange-100 dark:bg-orange-500/10 rounded-lg text-orange-600 dark:text-orange-500">
-                <BookOpen size={24} />
-             </div>
-             <div>
-                 <h1 className="text-lg md:text-xl font-bold font-hand tracking-tight leading-none">Kita-Planer</h1>
-             </div>
-         </div>
-         
-         <div className="flex items-center gap-3">
-            <button 
-              onClick={toggleTheme}
-              className="p-2 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-orange-100 dark:hover:bg-orange-500/10 hover:text-orange-600 dark:hover:text-orange-500 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500"
-              aria-label="Toggle Theme"
-            >
-              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-         </div>
-      </header>
-
-      {/* Main Navigation Bar */}
-      <div className="bg-white/50 dark:bg-kita-cardDark/50 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 sticky top-16 z-20">
-        <nav className="max-w-5xl mx-auto px-4 md:px-8 flex gap-2 overflow-x-auto pt-2">
-          <NavTab to="/" icon={PlusCircle} label="Generator" />
-          <NavTab to="/bibliothek" icon={Library} label="Bibliothek" />
-          <NavTab to="/malvorlagen" icon={Paintbrush} label="Malvorlagen" />
-        </nav>
-      </div>
-
-      {/* Content Area */}
-      <main className="flex-1 p-4 md:p-8">
-        <div className="max-w-5xl mx-auto">
-          {children}
-        </div>
-      </main>
-    </div>
-  );
-};
+const Layout: React.FC<LayoutProps> = ({ children, aktiv, onNavigate }) => (
+  <AppShell
+    name="Kita-Planer"
+    unterzeile="Angebote · Vorlagen"
+    icon="/icon-192.png"
+    punkte={PUNKTE}
+    aktiv={aktiv}
+    onNavigate={onNavigate}
+    fussRechts={<span>Kita</span>}
+  >
+    {children}
+  </AppShell>
+);
 
 export default Layout;

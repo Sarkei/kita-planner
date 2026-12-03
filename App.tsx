@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { HashRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import OfferForm from './components/OfferForm';
 import OfferDisplay from './components/OfferDisplay';
@@ -103,8 +103,9 @@ const GenerationModal = ({ isOpen, progress, onCancel }: { isOpen: boolean, prog
   );
 };
 
-const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTheme: () => void }) => {
+const AppContent = () => {
   const navigate = useNavigate();
+  const ortHash = useLocation().pathname;
   const [currentOffer, setCurrentOffer] = useState<OfferData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationProgress, setGenerationProgress] = useState("");
@@ -343,7 +344,18 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
   };
 
   return (
-    <Layout isDarkMode={isDarkMode} toggleTheme={toggleTheme}>
+    <Layout
+      aktiv={
+        ortHash.startsWith('/bibliothek')
+          ? 'bibliothek'
+          : ortHash.startsWith('/malvorlagen')
+            ? 'malvorlagen'
+            : 'generator'
+      }
+      onNavigate={(id) =>
+        navigate(id === 'generator' ? '/' : id === 'bibliothek' ? '/bibliothek' : '/malvorlagen')
+      }
+    >
       <GenerationModal isOpen={isGenerating} progress={generationProgress} onCancel={handleCancelGeneration} />
       <SavingModal isOpen={isSaving} progress={saveProgress} onCancel={handleCancelSave} />
       <Routes>
@@ -356,7 +368,7 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
               <div className="relative animate-fade-in">
                 <button
                     onClick={() => navigate(ausBibliothek ? '/bibliothek' : '/')}
-                    className="mb-6 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-orange-500 dark:hover:text-orange-400 flex items-center gap-2 transition-colors"
+                    className="mb-6 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent dark:hover:text-accent flex items-center gap-2 transition-colors"
                 >
                     ← {ausBibliothek ? 'Zurück zur Bibliothek' : 'Zurück zum Formular'}
                 </button>
@@ -370,7 +382,7 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
               </div>
             ) : (
                 <div className="text-center py-20 text-slate-500">
-                    Kein Angebot ausgewählt. <button onClick={() => navigate('/')} className="text-orange-500 underline hover:text-orange-600">Neues erstellen</button>
+                    Kein Angebot ausgewählt. <button onClick={() => navigate('/')} className="text-accent underline hover:text-accent-ink">Neues erstellen</button>
                 </div>
             )
         } />
@@ -387,39 +399,21 @@ const AppContent = ({ isDarkMode, toggleTheme }: { isDarkMode: boolean, toggleTh
   );
 };
 
-const App = () => {
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme) {
-      setIsDarkMode(storedTheme === 'dark');
-    } else {
-      setIsDarkMode(true); // Default to dark
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDarkMode]);
-
-  const toggleTheme = () => setIsDarkMode(!isDarkMode);
-
-  return (
-    <Router>
-      <ConfirmProvider>
-        <ToastProvider>
-        <AppContent isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
-        </ToastProvider>
-        </ConfirmProvider>
-    </Router>
-  );
-};
+/**
+ * Die Wurzel.
+ *
+ * Das Thema (hell/dunkel) verwaltet `AppShell` über `useTheme` — es setzt
+ * `data-theme` am <html> und merkt sich die Wahl. Deshalb steht hier kein
+ * eigener Theme-Zustand mehr; zwei Stellen hätten sich sonst widersprochen.
+ */
+const App = () => (
+  <Router>
+    <ConfirmProvider>
+      <ToastProvider>
+        <AppContent />
+      </ToastProvider>
+    </ConfirmProvider>
+  </Router>
+);
 
 export default App;

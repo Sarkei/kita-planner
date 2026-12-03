@@ -1,41 +1,54 @@
-/* === FARBEN AUS DEM KIT (knowledge/design-system/kit) === */
+/* ==========================================================================
+   Kita-Planer — Styleschicht
+
+   Farben und Aufbau kommen aus dem gemeinsamen Design-System:
+     design/farben.css  — erzeugt aus kit/paletten.json (Himmelblau #6fb3d4)
+     design/geruest.css — Kopfzeile, Karten, Knöpfe, Seitenaufbau
+
+   Tailwind bleibt für die Innenansichten und zeigt auf dieselben Tokens.
+   Früher standen hier feste Grün-Werte (`#4fbf8b`, `#16211c`) — die haben die
+   Kit-Farben überschrieben, deshalb sah die App anders aus als die übrigen.
+   ========================================================================== */
+
 @import './design/farben.css';
-/* Farben kommen ab hier aus knowledge/design-system/kit/paletten.json.
-   Das Gerüst (geruest.css) bleibt bewusst draußen — diese App hat eigene Komponenten. */
+@import './design/geruest.css';
 
 @import "tailwindcss";
 
 /*
- * Dark-Mode an die Klasse `.dark` binden.
+ * Dark-Mode an das Attribut `data-theme` binden.
  *
- * Tailwind 4 nutzt ohne diese Zeile `prefers-color-scheme` — also die
- * Einstellung des Betriebssystems. Die App schaltet das Thema aber selbst über
- * die Klasse `dark` am <html>. Folge ohne die Zeile: die Haelfte der
- * `dark:`-Klassen griff nicht, und dunkelgrauer Text landete auf dem dunklen
- * Hintergrund (1,27:1 — unlesbar).
+ * Das Gerüst schaltet das Thema über `data-theme="light|dark"` am <html>
+ * (`useTheme` in AppShell). Tailwind 4 nutzt ohne diese Zeile
+ * `prefers-color-scheme` — dann folgt die App dem Betriebssystem statt dem
+ * Schalter, und die Hälfte der `dark:`-Klassen greift nicht.
  */
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
+/* Tailwind-Utilities zeigen ausschließlich auf die Design-Tokens. */
 @theme {
-  --color-kita-bg: #101312;
-  --color-kita-dark: #101312;
-  --color-kita-card: #16211c;
-  --color-kita-cardDark: #16211c;
-  --color-kita-primary: #4fbf8b;
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  /* Gemeinsames Design-System — gleiche Namen wie in den anderen Apps */
-  --color-accent: #4fbf8b;
-  --color-accent-soft: rgba(79, 191, 139, 0.14);
-  --color-accent-ink: #b9e8d0;
-  --color-on-accent: #08150f;
-  --color-surface: #16211c;
-  --color-ink: #e9edeb;
-  --color-muted: #a4aaa7;
-  --color-line: #2b2f2d;
-  --color-danger: #f08a7a;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
-  --font-hand: "Comic Sans MS", "Chalkboard SE", ui-sans-serif, sans-serif;
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-success: var(--success);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade-in: fade-in 0.3s ease-out both;
 }
@@ -58,11 +71,6 @@
   100% {
     transform: translateX(200%);
   }
-}
-
-* {
-  transition-property: color, background-color, border-color;
-  transition-duration: 200ms;
 }
 
 body {

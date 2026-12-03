@@ -226,7 +226,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
   if (listLoading && visibleOffers.length === 0 && !error && !metaError) {
     return (
       <div className="flex justify-center items-center py-24">
-        <Loader2 className="animate-spin text-orange-500" size={48} />
+        <Loader2 className="animate-spin text-accent" size={48} />
       </div>
     );
   }
@@ -242,7 +242,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
         <button
           type="button"
           onClick={() => setReloadNonce((n) => n + 1)}
-          className="mt-6 px-6 py-2 bg-orange-500 text-white rounded-full hover:bg-orange-600 transition-colors shadow-md shadow-orange-500/20"
+          className="mt-6 px-6 py-2 bg-accent text-on-accent rounded-full hover:bg-accent-hover transition-colors shadow-md shadow-accent/20"
         >
           Erneut versuchen
         </button>
@@ -252,7 +252,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
 
   if (totalInCollection === 0 && !listLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 bg-white dark:bg-kita-cardDark rounded-3xl border border-dashed border-slate-200 dark:border-slate-700 text-center animate-fade-in">
+      <div className="flex flex-col items-center justify-center py-24 bg-white dark:bg-surface rounded-3xl border border-dashed border-slate-200 dark:border-slate-700 text-center animate-fade-in">
         <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-full mb-4">
           <FolderOpen size={48} className="text-slate-300 dark:text-slate-600" />
         </div>
@@ -274,8 +274,9 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
 
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-slate-800 dark:text-white">Bibliothek</h2>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">
+          <p className="app-eyebrow">Sammlung</p>
+          <h1 className="app-title">Bibliothek</h1>
+          <p className="app-lede mt-1">
             Deine Sammlung ({totalInCollection} {totalInCollection === 1 ? 'Angebot' : 'Angebote'})
             {debouncedSearch.trim() || selectedCategory !== 'all' || selectedPeriod !== 'all' || semanticMode
               ? ` · Treffer: ${matchTotal}`
@@ -289,7 +290,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white dark:bg-kita-cardDark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-orange-500 outline-none text-sm shadow-sm appearance-none cursor-pointer text-slate-700 dark:text-slate-200"
+                className="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-accent outline-none text-sm shadow-sm appearance-none cursor-pointer text-slate-700 dark:text-slate-200"
               >
                 <option value="all">Alle Kategorien</option>
                 {Object.values(OfferCategory).map((cat) => (
@@ -311,11 +312,11 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
                 }
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-kita-cardDark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-orange-500 outline-none text-sm shadow-sm text-slate-700 dark:text-slate-200"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-accent outline-none text-sm shadow-sm text-slate-700 dark:text-slate-200"
               />
               <Search className="absolute left-3 top-3 text-slate-400" size={16} />
               {aiLoading && (
-                <Loader2 className="absolute right-3 top-3 animate-spin text-orange-500" size={16} />
+                <Loader2 className="absolute right-3 top-3 animate-spin text-accent" size={16} />
               )}
             </div>
           </div>
@@ -323,7 +324,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
           <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 cursor-pointer select-none">
             <input
               type="checkbox"
-              className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+              className="rounded border-slate-300 text-accent-ink focus:ring-accent"
               checked={semanticMode}
               disabled={!mistralReady}
               onChange={(e) => setSemanticMode(e.target.checked)}
@@ -357,7 +358,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
               onClick={() => setSelectedPeriod(p)}
               className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 selectedPeriod === p
-                  ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20'
+                  ? 'bg-accent text-on-accent shadow-md shadow-accent/20'
                   : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -378,12 +379,12 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
         {visibleOffers.map((offer) => (
           <div
             key={offer.id}
-            className="bg-white dark:bg-kita-cardDark rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden transition-all duration-300 group flex flex-col hover:border-orange-300 dark:hover:border-orange-500/30"
+            className="bg-white dark:bg-surface rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden transition-all duration-300 group flex flex-col hover:border-accent dark:hover:border-accent/30"
           >
-            <div className="h-2 bg-gradient-to-r from-orange-400 to-orange-600" />
+            <div className="h-2 bg-gradient-to-r bg-accent" />
             <div className="p-6 flex-1 flex flex-col">
               <div className="flex justify-between items-start mb-4">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-500/10 px-2 py-1 rounded border border-orange-100 dark:border-orange-500/20">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-accent-ink dark:text-accent bg-accent-soft dark:bg-accent/10 px-2 py-1 rounded border border-line dark:border-accent/20">
                   {offer.input?.category ?? '–'}
                 </span>
                 <div className="flex gap-1">
@@ -426,7 +427,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
               <button
                 type="button"
                 onClick={() => onSelect(offer)}
-                className="w-full py-3 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold rounded-xl group-hover:bg-orange-500 group-hover:text-white dark:group-hover:bg-orange-600 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold rounded-xl group-hover:bg-accent group-hover:text-on-accent dark:group-hover:bg-accent-hover transition-colors flex items-center justify-center gap-2"
               >
                 <Eye size={18} /> Ansehen
               </button>
