@@ -23,7 +23,7 @@ const Zeichnung: React.FC<{ vorlage: Malvorlage; groesse?: number }> = ({ vorlag
   if (vorlage.zeichen) {
     return (
       <div
-        className="flex items-center justify-center font-black text-slate-700 dark:text-slate-200"
+        className="flex items-center justify-center font-black text-ink"
         style={{ height: groesse, fontSize: groesse * 0.72, lineHeight: 1 }}
       >
         {vorlage.zeichen}
@@ -34,7 +34,7 @@ const Zeichnung: React.FC<{ vorlage: Malvorlage; groesse?: number }> = ({ vorlag
     // Rechen- und Schwungvorlagen haben keine Zeichnung — Symbol als Platzhalter
     return (
       <div
-        className="flex items-center justify-center text-slate-300 dark:text-slate-600"
+        className="flex items-center justify-center text-muted dark:text-muted"
         style={{ height: groesse }}
       >
         <svg width={groesse * 0.6} height={groesse * 0.6} viewBox="0 0 100 100" fill="none"
@@ -56,7 +56,7 @@ const Zeichnung: React.FC<{ vorlage: Malvorlage; groesse?: number }> = ({ vorlag
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-slate-700 dark:text-slate-200"
+      className="text-ink"
     >
       {vorlage.hilfen?.map((p, i) => (
         <path key={`h${i}`} d={p} stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" />
@@ -136,7 +136,7 @@ const Malvorlagen: React.FC = () => {
       </div>
 
       {/* Filter */}
-      <div className="bg-white dark:bg-surface rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6">
+      <div className="bg-surface rounded-2xl border border-line p-4 mb-6">
         <div className="flex flex-wrap gap-2 mb-3">
           <button
             type="button"
@@ -144,7 +144,7 @@ const Malvorlagen: React.FC = () => {
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
               kategorie === 'alle'
                 ? 'bg-accent text-on-accent'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                : 'bg-surface-2 dark:bg-ink text-muted dark:text-muted hover:bg-surface-2'
             }`}
           >
             Alle ({MALVORLAGEN.length})
@@ -157,7 +157,7 @@ const Malvorlagen: React.FC = () => {
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 kategorie === k
                   ? 'bg-accent text-on-accent'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  : 'bg-surface-2 dark:bg-ink text-muted dark:text-muted hover:bg-surface-2'
               }`}
             >
               {KATEGORIE_LABEL[k]} ({MALVORLAGEN.filter((v) => v.kategorie === k).length})
@@ -166,12 +166,12 @@ const Malvorlagen: React.FC = () => {
         </div>
 
         <div className="relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             value={suche}
             onChange={(e) => setSuche(e.target.value)}
             placeholder="Vorlage suchen — z. B. Nikolaus, Katze, Plus, Zahl 3"
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-accent"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-line bg-surface-2 dark:bg-ink text-sm outline-none focus:border-accent"
           />
         </div>
       </div>
@@ -184,7 +184,7 @@ const Malvorlagen: React.FC = () => {
             <button
               type="button"
               onClick={() => setGewaehlt([])}
-              className="rounded-full px-3 py-1 text-xs font-semibold text-white/90 hover:bg-white/20"
+              className="rounded-full px-3 py-1 text-xs font-semibold text-white/90 hover:bg-surface/20"
             >
               Auswahl leeren
             </button>
@@ -192,7 +192,7 @@ const Malvorlagen: React.FC = () => {
               type="button"
               onClick={ladeAuswahl}
               disabled={laeuft}
-              className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-accent-ink disabled:opacity-60"
+              className="flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-bold text-accent-ink disabled:opacity-60"
             >
               <Download size={13} /> Als PDF
             </button>
@@ -202,7 +202,7 @@ const Malvorlagen: React.FC = () => {
 
       {/* Raster */}
       {gefiltert.length === 0 ? (
-        <p className="py-16 text-center text-sm text-slate-500">
+        <p className="py-16 text-center text-sm text-muted">
           Keine Vorlage für „{suche}" gefunden.
         </p>
       ) : (
@@ -212,16 +212,16 @@ const Malvorlagen: React.FC = () => {
             return (
               <div
                 key={v.id}
-                className={`group relative flex flex-col rounded-2xl border bg-white dark:bg-surface p-3 transition-all ${
+                className={`group relative flex flex-col rounded-2xl border bg-surface p-3 transition-all ${
                   aktiv
                     ? 'border-accent ring-2 ring-accent/40'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-accent'
+                    : 'border-line hover:border-accent'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => umschalten(v.id)}
-                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-accent"
+                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-line-strong bg-surface dark:bg-ink flex items-center justify-center text-xs font-bold text-accent"
                   aria-label={aktiv ? 'Auswahl entfernen' : 'Auswählen'}
                 >
                   {aktiv ? '✓' : ''}
@@ -231,10 +231,10 @@ const Malvorlagen: React.FC = () => {
                   <Zeichnung vorlage={v} groesse={105} />
                 </div>
 
-                <p className="text-center text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-tight">
+                <p className="text-center text-[13px] font-bold text-ink leading-tight">
                   {v.titel}
                 </p>
-                <p className="mt-0.5 text-center text-[10.5px] leading-snug text-slate-500 dark:text-slate-400 line-clamp-2">
+                <p className="mt-0.5 text-center text-[10.5px] leading-snug text-muted dark:text-muted line-clamp-2">
                   {v.hinweis}
                 </p>
 
@@ -242,14 +242,14 @@ const Malvorlagen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => ladeEinzeln(v)}
-                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-surface-2 dark:bg-ink px-2 py-1.5 text-[11px] font-semibold text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
                   >
                     <Download size={12} /> PDF
                   </button>
                   <button
                     type="button"
                     onClick={() => druckeEinzeln(v)}
-                    className="flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1.5 text-slate-700 dark:text-slate-200 hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
+                    className="flex items-center justify-center rounded-lg bg-surface-2 dark:bg-ink px-2 py-1.5 text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
                     aria-label="Drucken"
                   >
                     <Printer size={12} />
