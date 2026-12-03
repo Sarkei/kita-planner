@@ -12,7 +12,7 @@ concurrency:
 jobs:
   pruefen:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -24,8 +24,16 @@ jobs:
       - name: Abhaengigkeiten
         run: npm ci --no-audit --no-fund
 
-      - name: Typen
+      - name: Typen (Oberflaeche)
         run: npx tsc --noEmit
+
+      # Der Server ist ein eigenes Paket mit eigener tsconfig: erst dort
+      # installieren, sonst fehlen die Typen fuer express, pg und dotenv.
+      - name: Typen (Server)
+        run: |
+          cd server
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
 
       - name: Build
         run: npm run build
