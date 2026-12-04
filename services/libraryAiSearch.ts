@@ -67,8 +67,19 @@ export async function semanticLibraryRank(
     console.warn('semanticLibraryRank Mistral error', resp.status, await resp.text());
     return offers.map((o) => o.id);
   }
-  const data = (await resp.json()) as { choices?: [{ message?: { content?: string } }] };
-  const raw = data.choices?.[0]?.message?.content?.trim();
+  const data = (await resp.json()) as { choices?: [{ message?: { content?: unknown } }] };
+  // Mistral: `content` ist bei Reasoning-Modellen ein Array aus Blöcken, kein String.
+  const roh = data.choices?.[0]?.message?.content;
+  const raw = (
+    typeof roh === 'string'
+      ? roh
+      : Array.isArray(roh)
+        ? roh
+            .filter((teil): teil is { type?: string; text?: string } => Boolean(teil))
+            .map((teil) => (teil.type && teil.type !== 'text' ? '' : (teil.text ?? '')))
+            .join('')
+        : ''
+  ).trim();
   if (!raw) return offers.map((o) => o.id);
   let t = raw.trim();
   if (t.startsWith('```')) {

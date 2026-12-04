@@ -50,10 +50,26 @@ async function chatJson(messages: ChatMsg[]): Promise<{ text: string; totalToken
   }
 
   const data = (await resp.json()) as {
-    choices?: [{ message?: { content?: string } }];
+    choices?: [{ message?: { content?: unknown } }];
     usage?: { total_tokens?: number };
   };
-  const text = data.choices?.[0]?.message?.content?.trim() || '';
+  /*
+   * Mistral liefert `content` seit den Reasoning-Modellen nicht mehr als String,
+   * sondern als Array aus Blöcken: `[{type:'thinking',…},{type:'text',text:'…'}]`.
+   * Vorher stand hier `content?.trim()` — bei einem Array ist das `undefined`,
+   * die Antwort galt als leer und die Generierung brach ohne Meldung ab.
+   */
+  const raw = data.choices?.[0]?.message?.content;
+  const text = (
+    typeof raw === 'string'
+      ? raw
+      : Array.isArray(raw)
+        ? raw
+            .filter((teil): teil is { type?: string; text?: string } => Boolean(teil))
+            .map((teil) => (teil.type && teil.type !== 'text' ? '' : (teil.text ?? '')))
+            .join('')
+        : ''
+  ).trim();
   const totalTokens = data.usage?.total_tokens ?? 0;
   if (!text) throw new Error('Leere Mistral-Antwort');
   return { text, totalTokens };

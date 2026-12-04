@@ -39,13 +39,17 @@ self.addEventListener('activate', (event) => {
       await Promise.all(namen.map((n) => caches.delete(n)));
       await self.clients.claim();
       /*
-       * Offene Tabs neu laden, damit sie das neue Bündel ziehen. Nur Seiten
-       * dieser App, nicht fremde Fenster.
+       * KEIN automatisches Neuladen der Tabs.
+       *
+       * Vorher stand hier ein `f.navigate(f.url)` für jedes offene Fenster. Das
+       * hat sich selbst angehängt: Neuladen -> neuer Worker aktiviert -> lädt
+       * wieder -> endlos. Die Seite blieb dabei weiß und der Hauptthread war
+       * dauerhaft belegt (im Test antwortete nicht einmal `document.title`).
+       *
+       * Der Client entscheidet selbst, wann er neu lädt: `AppShell` hört auf
+       * `controllerchange` und lädt genau einmal.
        */
-      const fenster = await self.clients.matchAll({ type: 'window' });
-      for (const f of fenster) {
-        if ('navigate' in f) await f.navigate(f.url).catch(() => undefined);
-      }
+      /* ohne navigate: Aktivieren beendet sich, der Tab bleibt bedienbar */
     })(),
   );
 });

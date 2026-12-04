@@ -177,12 +177,17 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
           </div>
         </div>
 
-        <div className="pt-4">
+        {/*
+         * Hauptaktion bleibt beim Scrollen sichtbar. Vorher lag der einzige
+         * Knopf dieser Seite 578px unter dem ersten Bild (gemessen bei 390x844):
+         * man füllt das Formular aus und findet den Abschluss nicht.
+         */}
+        <div className="sticky bottom-0 -mx-4 mt-4 border-t border-line bg-surface/95 px-4 pb-3 pt-3 backdrop-blur sm:-mx-6 sm:px-6">
             <button
             type="submit"
             disabled={isGenerating}
             className={`
-                w-full py-4 rounded-xl text-on-accent font-bold text-lg shadow-lg shadow-accent/25 transition-all transform hover:-translate-y-1
+                w-full min-h-[56px] rounded-xl text-on-accent font-bold text-[17px] shadow-lg shadow-accent/25 transition-colors
                 flex items-center justify-center gap-3
                 ${isGenerating ? 'bg-muted cursor-not-allowed shadow-none' : 'bg-accent hover:bg-accent-hover'}
             `}

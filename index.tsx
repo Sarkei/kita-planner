@@ -20,16 +20,23 @@ if ('serviceWorker' in navigator) {
         // Läuft schon eine ältere Fassung des Workers? Dann sofort erneuern.
         if (reg.waiting) reg.waiting.postMessage('skip-waiting');
 
-        reg.addEventListener('updatefound', () => {
-          const neu = reg.installing;
-          if (!neu) return;
-          neu.addEventListener('statechange', () => {
-            // Neuer Worker übernimmt: Seite einmal neu laden, damit das neue
-            // Bündel auch ausgeführt wird.
-            if (neu.state === 'activated' && navigator.serviceWorker.controller) {
-              window.location.reload();
-            }
-          });
+        /*
+         * Neuladen genau dann, wenn ein NEUER Worker einen ALTEN ablöst.
+         *
+         * Vorher stand hier `state === 'activated'` — das trifft auch beim
+         * allerersten Besuch zu, weil der Worker mit `skipWaiting` sofort
+         * übernimmt. Die Seite lud sich also direkt nach dem Start neu, der
+         * frische Worker aktivierte erneut, lud erneut: Endlosschleife, weißer
+         * Bildschirm, blockierter Hauptthread.
+         *
+         * `controllerchange` feuert nur, wenn die Kontrolle tatsächlich
+         * wechselt. Zusätzlich ein Merker, damit ein Reload pro Sitzung bleibt.
+         */
+        let hatGeladen = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hatGeladen) return;
+          hatGeladen = true;
+          window.location.reload();
         });
       } catch {
         /* Ohne Service Worker läuft die App trotzdem — nur ohne Push. */
