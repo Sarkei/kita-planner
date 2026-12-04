@@ -17,7 +17,7 @@ const PDFExportModal = ({ isOpen }: { isOpen: boolean }) => {
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 backdrop-blur-md transition-all duration-300 animate-fade-in">
-      <div className="bg-surface dark:bg-ink p-8 md:p-10 rounded-3xl shadow-2xl max-w-sm w-full mx-4 text-center relative overflow-hidden border border-line">
+      <div className="bg-surface dark:bg-surface-2 p-8 md:p-10 rounded-3xl shadow-2xl max-w-sm w-full mx-4 text-center relative overflow-hidden border border-line">
         
         {/* Background decoration */}
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-accent-hover to-accent"></div>
@@ -168,7 +168,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                         type="text" 
                         value={editValue} 
                         onChange={(e) => setEditValue(e.target.value)}
-                        className="w-full text-3xl md:text-4xl font-bold text-ink dark:text-white bg-surface-2 dark:bg-ink border border-line rounded-lg px-3 py-2 focus:ring-2 focus:ring-accent outline-none"
+                        className="w-full text-3xl md:text-4xl font-bold text-ink dark:text-white bg-surface-2 dark:bg-surface-2 border border-line rounded-lg px-3 py-2 focus:ring-2 focus:ring-accent outline-none"
                      />
                      <SaveCancelBtns onSave={() => saveEditing('title')} onCancel={cancelEditing} />
                  </div>
@@ -191,7 +191,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
              <button 
                 onClick={handleExportPDF}
                 disabled={isExporting}
-                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-surface-2 dark:bg-ink text-ink rounded-xl hover:bg-surface-2 font-medium transition-colors"
+                className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-3 bg-surface-2 dark:bg-surface-2 text-ink rounded-xl hover:bg-surface-2 font-medium transition-colors"
             >
                 {isExporting ? <Loader2 className="animate-spin" size={18} /> : <Download size={18} />}
                 PDF
@@ -221,7 +221,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                         <textarea 
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
-                            className="w-full h-48 bg-surface-2 dark:bg-ink border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none resize-none"
+                            className="w-full h-48 bg-surface-2 dark:bg-surface-2 border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none resize-none"
                             placeholder="Ein Ziel pro Zeile..."
                         />
                         <SaveCancelBtns onSave={() => saveEditing('goals')} onCancel={cancelEditing} />
@@ -254,7 +254,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                         <textarea 
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
-                            className="w-full h-48 bg-surface-2 dark:bg-ink border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none resize-none"
+                            className="w-full h-48 bg-surface-2 dark:bg-surface-2 border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none resize-none"
                             placeholder="Material (Menge) pro Zeile..."
                         />
                         <SaveCancelBtns onSave={() => saveEditing('materials')} onCancel={cancelEditing} />
@@ -264,7 +264,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                         {offer.materials.map((mat, i) => (
                             <li key={i} className="flex justify-between items-center text-sm text-muted dark:text-muted border-b border-line py-2 last:border-0">
                                 <span>{mat.item}</span>
-                                {mat.amount && <span className="text-xs bg-surface-2 dark:bg-ink px-2 py-0.5 rounded text-muted">{mat.amount}</span>}
+                                {mat.amount && <span className="text-xs bg-surface-2 dark:bg-surface-2 px-2 py-0.5 rounded text-muted">{mat.amount}</span>}
                             </li>
                         ))}
                     </ul>
@@ -289,7 +289,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                         <textarea 
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
-                            className="w-full h-32 bg-surface-2 dark:bg-ink border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none resize-none"
+                            className="w-full h-32 bg-surface-2 dark:bg-surface-2 border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none resize-none"
                         />
                         <SaveCancelBtns onSave={() => saveEditing('preparation')} onCancel={cancelEditing} />
                     </div>
@@ -329,7 +329,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                                         <textarea 
                                             value={editValue.storyText}
                                             onChange={(e) => setEditValue({...editValue, storyText: e.target.value})}
-                                            className="w-full h-32 bg-surface-2 dark:bg-ink border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none"
+                                            className="w-full h-32 bg-surface-2 dark:bg-surface-2 border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none"
                                         />
                                     </div>
                                     <div>
@@ -337,7 +337,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                                         <textarea 
                                             value={editValue.imagePrompt}
                                             onChange={(e) => setEditValue({...editValue, imagePrompt: e.target.value})}
-                                            className="w-full h-20 bg-surface-2 dark:bg-ink border border-line rounded-lg p-3 text-xs focus:ring-2 focus:ring-accent outline-none"
+                                            className="w-full h-20 bg-surface-2 dark:bg-surface-2 border border-line rounded-lg p-3 text-xs focus:ring-2 focus:ring-accent outline-none"
                                         />
                                     </div>
                                     <SaveCancelBtns onSave={() => saveEditing(`scene-${idx}`)} onCancel={cancelEditing} />
@@ -345,7 +345,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                             ) : (
                                 <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
                                     {/* Image Section */}
-                                    <div className="aspect-[4/3] bg-surface-2 dark:bg-ink rounded-xl flex items-center justify-center relative overflow-hidden border border-line">
+                                    <div className="aspect-[4/3] bg-surface-2 dark:bg-surface-2 rounded-xl flex items-center justify-center relative overflow-hidden border border-line">
                                         {scene.imageUrl ? (
                                             <img src={scene.imageUrl} alt={`Szene ${scene.sceneNumber}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                                         ) : (
@@ -396,7 +396,7 @@ const OfferDisplay: React.FC<OfferDisplayProps> = ({ offer, onUpdate, isAutoGene
                                         <textarea 
                                             value={editValue.instruction}
                                             onChange={(e) => setEditValue({...editValue, instruction: e.target.value})}
-                                            className="w-full h-32 bg-surface-2 dark:bg-ink border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none"
+                                            className="w-full h-32 bg-surface-2 dark:bg-surface-2 border border-line rounded-lg p-3 text-sm focus:ring-2 focus:ring-accent outline-none"
                                         />
                                     </div>
                                     <SaveCancelBtns onSave={() => saveEditing(`step-${idx}`)} onCancel={cancelEditing} />

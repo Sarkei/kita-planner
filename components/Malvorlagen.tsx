@@ -144,7 +144,7 @@ const Malvorlagen: React.FC = () => {
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
               kategorie === 'alle'
                 ? 'bg-accent text-on-accent'
-                : 'bg-surface-2 dark:bg-ink text-muted dark:text-muted hover:bg-surface-2'
+                : 'bg-surface-2 dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2'
             }`}
           >
             Alle ({MALVORLAGEN.length})
@@ -157,7 +157,7 @@ const Malvorlagen: React.FC = () => {
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                 kategorie === k
                   ? 'bg-accent text-on-accent'
-                  : 'bg-surface-2 dark:bg-ink text-muted dark:text-muted hover:bg-surface-2'
+                  : 'bg-surface-2 dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2'
               }`}
             >
               {KATEGORIE_LABEL[k]} ({MALVORLAGEN.filter((v) => v.kategorie === k).length})
@@ -171,7 +171,7 @@ const Malvorlagen: React.FC = () => {
             value={suche}
             onChange={(e) => setSuche(e.target.value)}
             placeholder="Vorlage suchen — z. B. Nikolaus, Katze, Plus, Zahl 3"
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-line bg-surface-2 dark:bg-ink text-sm outline-none focus:border-accent"
+            className="w-full pl-9 pr-3 py-2 rounded-xl border border-line bg-surface-2 dark:bg-surface-2 text-sm outline-none focus:border-accent"
           />
         </div>
       </div>
@@ -221,7 +221,7 @@ const Malvorlagen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => umschalten(v.id)}
-                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-line-strong bg-surface dark:bg-ink flex items-center justify-center text-xs font-bold text-accent"
+                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-line-strong bg-surface dark:bg-surface-2 flex items-center justify-center text-xs font-bold text-accent"
                   aria-label={aktiv ? 'Auswahl entfernen' : 'Auswählen'}
                 >
                   {aktiv ? '✓' : ''}
@@ -242,14 +242,14 @@ const Malvorlagen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => ladeEinzeln(v)}
-                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-surface-2 dark:bg-ink px-2 py-1.5 text-[11px] font-semibold text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-surface-2 dark:bg-surface-2 px-2 py-1.5 text-[11px] font-semibold text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
                   >
                     <Download size={12} /> PDF
                   </button>
                   <button
                     type="button"
                     onClick={() => druckeEinzeln(v)}
-                    className="flex items-center justify-center rounded-lg bg-surface-2 dark:bg-ink px-2 py-1.5 text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
+                    className="flex items-center justify-center rounded-lg bg-surface-2 dark:bg-surface-2 px-2 py-1.5 text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
                     aria-label="Drucken"
                   >
                     <Printer size={12} />

@@ -19,7 +19,7 @@ const SavingModal = ({ isOpen, progress, onCancel }: { isOpen: boolean, progress
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 backdrop-blur-md transition-all duration-300 animate-fade-in">
-      <div className="bg-surface dark:bg-ink p-8 md:p-10 rounded-3xl shadow-2xl max-w-sm w-full mx-4 text-center relative overflow-hidden border border-line">
+      <div className="bg-surface dark:bg-surface-2 p-8 md:p-10 rounded-3xl shadow-2xl max-w-sm w-full mx-4 text-center relative overflow-hidden border border-line">
         
         {/* Background decoration */}
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-accent to-accent-ink"></div>
@@ -61,7 +61,7 @@ const GenerationModal = ({ isOpen, progress, onCancel }: { isOpen: boolean, prog
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 backdrop-blur-md transition-all duration-300 animate-fade-in">
-      <div className="bg-surface dark:bg-ink p-8 md:p-10 rounded-3xl shadow-2xl max-w-sm w-full mx-4 text-center relative overflow-hidden border border-line">
+      <div className="bg-surface dark:bg-surface-2 p-8 md:p-10 rounded-3xl shadow-2xl max-w-sm w-full mx-4 text-center relative overflow-hidden border border-line">
         
         {/* Background decoration */}
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent via-accent-hover to-accent"></div>

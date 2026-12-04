@@ -253,7 +253,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
   if (totalInCollection === 0 && !listLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-24 bg-surface rounded-3xl border border-dashed border-line text-center animate-fade-in">
-        <div className="bg-surface-2 dark:bg-ink p-4 rounded-full mb-4">
+        <div className="bg-surface-2 dark:bg-surface-2 p-4 rounded-full mb-4">
           <FolderOpen size={48} className="text-muted dark:text-muted" />
         </div>
         <h3 className="text-xl font-bold text-ink">Noch keine Angebote gespeichert</h3>
@@ -346,7 +346,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
             className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
               selectedPeriod === 'all'
                 ? 'bg-ink dark:bg-surface-2 text-white dark:text-ink'
-                : 'bg-surface dark:bg-ink text-muted dark:text-muted hover:bg-surface-2 border border-line'
+                : 'bg-surface dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2 border border-line'
             }`}
           >
             Alle Jahreszeiten
@@ -359,7 +359,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
               className={`px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 selectedPeriod === p
                   ? 'bg-accent text-on-accent shadow-md shadow-accent/20'
-                  : 'bg-surface dark:bg-ink text-muted dark:text-muted hover:bg-surface-2 border border-line'
+                  : 'bg-surface dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2 border border-line'
               }`}
             >
               {p}
@@ -427,7 +427,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
               <button
                 type="button"
                 onClick={() => onSelect(offer)}
-                className="w-full py-3 bg-surface-2 dark:bg-ink text-ink font-semibold rounded-xl group-hover:bg-accent group-hover:text-on-accent dark:group-hover:bg-accent-hover transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 bg-surface-2 dark:bg-surface-2 text-ink font-semibold rounded-xl group-hover:bg-accent group-hover:text-on-accent dark:group-hover:bg-accent-hover transition-colors flex items-center justify-center gap-2"
               >
                 <Eye size={18} aria-hidden="true" /> Ansehen
               </button>
@@ -442,7 +442,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
             type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1 || listLoading}
-            className="p-2 rounded-full bg-surface dark:bg-ink border border-line disabled:opacity-50 hover:bg-surface-2 transition-colors"
+            className="p-2 rounded-full bg-surface dark:bg-surface-2 border border-line disabled:opacity-50 hover:bg-surface-2 transition-colors"
           >
             <ChevronLeft size={20} />
           </button>
@@ -453,7 +453,7 @@ const Library: React.FC<LibraryProps> = ({ onSelect }) => {
             type="button"
             onClick={() => setPage((p) => Math.min(matchPages, p + 1))}
             disabled={page === matchPages || listLoading}
-            className="p-2 rounded-full bg-surface dark:bg-ink border border-line disabled:opacity-50 hover:bg-surface-2 transition-colors"
+            className="p-2 rounded-full bg-surface dark:bg-surface-2 border border-line disabled:opacity-50 hover:bg-surface-2 transition-colors"
           >
             <ChevronRight size={20} />
           </button>

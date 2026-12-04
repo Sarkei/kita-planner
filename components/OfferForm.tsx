@@ -57,7 +57,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
               placeholder="z.B. Der Frühling erwacht, Tiere im Winter... (oder leer lassen)"
               value={formData.topic}
               onChange={handleChange}
-              className="w-full px-5 py-4 pl-12 rounded-xl bg-surface-2 dark:bg-ink border border-line text-ink focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none shadow-sm placeholder:text-muted"
+              className="w-full px-5 py-4 pl-12 rounded-xl bg-surface-2 dark:bg-surface-2 border border-line text-ink focus:ring-2 focus:ring-accent focus:border-transparent transition-all outline-none shadow-sm placeholder:text-muted"
             />
             <Calendar className="absolute left-4 top-4 text-muted" size={20} />
           </div>
@@ -73,8 +73,8 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
                 <label key={cat} className={`
                   flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all duration-200
                   ${formData.category === cat 
-                    ? 'border-accent bg-surface-2 text-ink dark:text-white shadow-sm ring-1 ring-accent' 
-                    : 'border-line bg-surface dark:bg-ink text-muted dark:text-muted hover:bg-surface-2'}
+                    ? 'border-accent bg-surface-2 dark:bg-surface-3 text-ink dark:text-ink shadow-sm ring-1 ring-accent' 
+                    : 'border-line bg-surface dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2 dark:hover:bg-surface-3'}
                 `}>
                   <div className="relative flex items-center justify-center">
                       <input
@@ -107,7 +107,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
                     name="targetGroup"
                     value={formData.targetGroup}
                     onChange={handleChange}
-                    className="w-full px-5 py-4 rounded-xl bg-surface-2 dark:bg-ink border border-line text-ink focus:ring-2 focus:ring-accent outline-none appearance-none"
+                    className="w-full px-5 py-4 rounded-xl bg-surface-2 dark:bg-surface-2 border border-line text-ink focus:ring-2 focus:ring-accent outline-none appearance-none"
                 >
                     {Object.values(TargetGroup).map(grp => (
                     <option key={grp} value={grp}>{grp}</option>
@@ -127,7 +127,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
                     name="duration"
                     value={formData.duration}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-surface-2 dark:bg-ink border border-line text-ink focus:ring-2 focus:ring-accent outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-surface-2 dark:bg-surface-2 border border-line text-ink focus:ring-2 focus:ring-accent outline-none"
                 >
                     <option>5 Min</option>
                     <option>10 Min</option>
@@ -151,13 +151,13 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
                     max="30"
                     value={formData.groupSize}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-surface-2 dark:bg-ink border border-line text-ink focus:ring-2 focus:ring-accent outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-surface-2 dark:bg-surface-2 border border-line text-ink focus:ring-2 focus:ring-accent outline-none"
                 />
                 </div>
             </div>
 
              {/* Language Toggle */}
-             <label className="flex items-center p-4 rounded-xl border border-line bg-surface-2 dark:bg-ink/50 cursor-pointer hover:bg-surface-2 dark:hover:bg-ink transition-colors">
+             <label className="flex items-center p-4 rounded-xl border border-line bg-surface-2 dark:bg-surface-2/50 cursor-pointer hover:bg-surface-2 dark:hover:bg-ink transition-colors">
                 <div className="relative">
                     <input
                         type="checkbox"
@@ -182,7 +182,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
             type="submit"
             disabled={isGenerating}
             className={`
-                w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg shadow-accent/25 transition-all transform hover:-translate-y-1
+                w-full py-4 rounded-xl text-on-accent font-bold text-lg shadow-lg shadow-accent/25 transition-all transform hover:-translate-y-1
                 flex items-center justify-center gap-3
                 ${isGenerating ? 'bg-muted cursor-not-allowed shadow-none' : 'bg-accent hover:bg-accent-hover'}
             `}
