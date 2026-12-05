@@ -141,7 +141,7 @@ const Malvorlagen: React.FC = () => {
           <button
             type="button"
             onClick={() => setKategorie('alle')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+            className={`min-h-[40px] px-4 rounded-full text-xs font-semibold transition-colors ${
               kategorie === 'alle'
                 ? 'bg-accent text-on-accent'
                 : 'bg-surface-2 dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2'
@@ -154,7 +154,7 @@ const Malvorlagen: React.FC = () => {
               key={k}
               type="button"
               onClick={() => setKategorie(k)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+              className={`min-h-[40px] px-4 rounded-full text-xs font-semibold transition-colors ${
                 kategorie === k
                   ? 'bg-accent text-on-accent'
                   : 'bg-surface-2 dark:bg-surface-2 text-muted dark:text-muted hover:bg-surface-2'
@@ -218,11 +218,17 @@ const Malvorlagen: React.FC = () => {
                     : 'border-line hover:border-accent'
                 }`}
               >
+                {/* Das 24px-Kaestchen war das einzige Auswahlziel (gemessen: 200
+                    Ziele unter 40px auf dieser Seite). Jetzt 44px; die Karte selbst
+                    bleibt klickbar, damit man nicht genau treffen muss. */}
                 <button
                   type="button"
                   onClick={() => umschalten(v.id)}
-                  className="absolute left-2 top-2 z-10 h-6 w-6 rounded-md border-2 border-line-strong bg-surface dark:bg-surface-2 flex items-center justify-center text-xs font-bold text-accent"
-                  aria-label={aktiv ? 'Auswahl entfernen' : 'Auswählen'}
+                  className={`absolute left-1 top-1 z-10 flex h-11 w-11 items-center justify-center rounded-lg text-sm font-bold text-accent transition ${
+                    aktiv ? 'bg-accent/15' : 'hover:bg-accent/10'
+                  }`}
+                  aria-pressed={aktiv}
+                  aria-label={`${v.titel} ${aktiv ? 'abwählen' : 'auswählen'}`}
                 >
                   {aktiv ? '✓' : ''}
                 </button>
@@ -242,14 +248,14 @@ const Malvorlagen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => ladeEinzeln(v)}
-                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-surface-2 dark:bg-surface-2 px-2 py-1.5 text-[11px] font-semibold text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
+                    className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-surface-2 px-2 text-[11.5px] font-semibold text-ink transition hover:bg-accent-soft hover:text-accent-ink"
                   >
                     <Download size={12} /> PDF
                   </button>
                   <button
                     type="button"
                     onClick={() => druckeEinzeln(v)}
-                    className="flex items-center justify-center rounded-lg bg-surface-2 dark:bg-surface-2 px-2 py-1.5 text-ink hover:bg-accent-soft dark:hover:bg-accent/10 hover:text-accent-ink"
+                    className="flex min-h-[44px] w-11 items-center justify-center rounded-lg bg-surface-2 text-ink transition hover:bg-accent-soft hover:text-accent-ink"
                     aria-label="Drucken"
                   >
                     <Printer size={12} />
