@@ -1,0 +1,14 @@
+{
+  "basis": "http://127.0.0.1:4466",
+  "aus": "docs/bilder",
+  "themeSchluessel": "design.theme",
+  "faelle": [
+    { "name": "start-desktop-hell", "pfad": "/", "breite": 1440, "hoehe": 900, "schema": "light" },
+    { "name": "start-desktop-dunkel", "pfad": "/", "breite": 1440, "hoehe": 900, "schema": "dark" },
+    { "name": "start-mobil-hell", "pfad": "/", "breite": 390, "hoehe": 844, "mobil": true, "schema": "light" },
+    { "name": "start-mobil-dunkel", "pfad": "/", "breite": 390, "hoehe": 844, "mobil": true, "schema": "dark" },
+    { "name": "angebot-desktop-hell", "pfad": "/#/angebot", "breite": 1440, "hoehe": 900, "schema": "light" },
+    { "name": "bibliothek-desktop-hell", "pfad": "/#/bibliothek", "breite": 1440, "hoehe": 900, "schema": "light" },
+    { "name": "malvorlagen-desktop-hell", "pfad": "/#/malvorlagen", "breite": 1440, "hoehe": 900, "schema": "light" }
+  ]
+}

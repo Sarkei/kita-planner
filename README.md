@@ -5,9 +5,15 @@ Dauer entwirft die App ein pädagogisches Angebot mit Titeln, Materialliste, Zie
 Ablauf — optional zweisprachig und mit Illustrationen. Ergebnisse liegen in einer durchsuchbaren
 Bibliothek und gehen als PDF mit.
 
-> **Status:** läuft intern im NAS (Port 4466), hängt nicht am Cloudflare-Tunnel und hat deshalb
-> keine öffentliche Adresse. Bildschirmfotos fehlen aus demselben Grund — der Login ist nicht von
-> außen erreichbar.
+> **Status:** läuft intern im NAS (Port 4466), hängt bewusst nicht am Cloudflare-Tunnel und hat
+> deshalb keine öffentliche Adresse. Die Bilder unten stammen aus der laufenden Instanz im
+> Docker-Netz — dafür braucht es keinen Tunnel.
+
+![Neues Angebot am Rechner](docs/bilder/start-desktop-hell.png)
+
+| Bibliothek | Malvorlagen | Am Handy |
+|---|---|---|
+| ![Bibliothek](docs/bilder/bibliothek-desktop-hell.png) | ![Malvorlagen](docs/bilder/malvorlagen-desktop-hell.png) | ![Handy](docs/bilder/start-mobil-dunkel.png) |
 
 ## Was es löst
 
@@ -128,4 +134,17 @@ Alle Werte in `.env` (Vorlage `.env.example`); echte Schlüssel nicht committen.
 - **`nginx.conf` ist Legacy.** Das Produktions-Image liefert Statik und `/api` über Express — die Datei kann weg, sobald niemand mehr den alten Nginx-Weg baut.
 - **Gemischte Ordner.** Kleine Komponenten unter `components/`, Toasts und Test unter `src/components/`; `App.tsx` importiert beide Pfade.
 - **Testabdeckung.** Vitest ist auf `src/**/*.test.tsx` konfiguriert, vorhanden ist nur `Confirm.test.tsx`; Angebots- und PDF-Logik sind ungetestet.
+- **Bilder erneuern.** `scripts/shot-config.json` beschreibt die Fälle (Route, Breite, Theme);
+  `tools/shots.cjs` fotografiert sie. Weil die App intern läuft, geht der Weg über das
+  Docker-Netz statt über eine Domain:
+
+  ```bash
+  docker run --rm --network host \
+    -v "$PWD:/app" -v shots_node_modules:/nm -v /volume1/opencode/tools:/tools \
+    -e CONFIG=/app/scripts/shot-config.json -e NODE_PATH=/nm/node_modules \
+    mcr.microsoft.com/playwright:v1.60.0-jammy node /tools/shots.cjs
+  ```
+
+  Der erste Aufruf nach einem Deploy bricht sonst, weil der Service Worker die Seite einmal
+  neu lädt — `shots.cjs` fängt das seit 12.12.2026 mit einem zweiten Anlauf ab.
 - Die Git-Historie beginnt mit einem Import aus Google Drive.
