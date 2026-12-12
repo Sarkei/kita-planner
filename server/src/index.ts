@@ -31,6 +31,26 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '1mb', extended: true }));
 
 /**
+ * Demo-Modus: Ansehen ja, aendern nein.
+ *
+ * Die Instanz haengt ohne Anmeldung im offenen Netz (demo-kita). Bis 2026-12-12
+ * konnte dort jeder Angebote anlegen und loeschen, und die KI-Routen waren fuer
+ * jeden offen (Kosten pro Aufruf). Mit KITA_DEMO=1 beantwortet der Server jeden
+ * schreibenden Aufruf mit 403 — Lesen und die Oberflaeche bleiben unveraendert.
+ */
+const demoModus = (process.env.KITA_DEMO || '').trim() === '1';
+if (demoModus) {
+  app.use('/api', (req: Request, res: Response, next: () => void) => {
+    if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
+    res.status(403).json({
+      demo: true,
+      error:
+        'Demo: Diese Instanz ist zum Ansehen gedacht. Anlegen, Loeschen und KI-Funktionen sind gesperrt.',
+    });
+  });
+}
+
+/**
  * KI-Proxy: eigener Body-Limit, weil hier nur Text und kleine Steuerdaten laufen.
  * Die Schlüssel bleiben ausschließlich im Container.
  */

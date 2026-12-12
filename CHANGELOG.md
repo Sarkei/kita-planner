@@ -7,6 +7,12 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 ## [Unreleased]
 
 ### Geändert
+- **Demo-Instanz ist schreibgeschützt.** Ohne Anmeldung im offenen Netz konnte jeder
+  Angebote anlegen und löschen, und die KI-Routen standen jedem offen (Kosten pro
+  Aufruf). Mit `KITA_DEMO=1` beantwortet der Server jeden schreibenden Aufruf
+  (`POST`/`PUT`/`PATCH`/`DELETE` unter `/api`) mit `403` und einer deutschen
+  Meldung; Lesen, Bibliothek und Oberfläche bleiben unverändert.
+### Geändert
 - Dokumentation auf den gemeinsamen Standard umgestellt (STAND.md, CHANGELOG.md,
   CONTRIBUTING.md).
 
