@@ -57,3 +57,11 @@ docker-compose.override.yml
 *.sqlite3
 *.db
 dumps/
+
+# Android-Projekt twa/: Quellen und Gradle-Wrapper gehoeren ins Repo,
+# Bauergebnisse nicht.
+twa/build/
+twa/app/build/
+twa/.gradle/
+twa/local.properties
+twa/*.apk
