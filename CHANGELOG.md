@@ -6,6 +6,17 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.0.3] — 12.12.2026
+
+### Geändert
+- Neues App-Symbol: ein Drachen in zwei Tönen, gezeichnet aus einer Quelle
+  (`scripts/icons-bauen.py`) für Favicon, PWA und Apple.
+- `index.html` nannte bisher kein einziges Symbol — jetzt Favicon, 32 px, Apple-Touch
+  und Manifest.
+- Eigenes `scripts/deploy.sh`: baut das Image aus diesem Repo; der Compose-Ordner
+  enthält eine alte Code-Kopie, aus der vorher gebaut wurde.
+
+
 ### Geändert
 - **Demo-Instanz ist schreibgeschützt.** Ohne Anmeldung im offenen Netz konnte jeder
   Angebote anlegen und löschen, und die KI-Routen standen jedem offen (Kosten pro
