@@ -1,12 +1,23 @@
 # Kita Planner
 
-Web-Anwendung für die Planung pädagogischer Angebote in der Kita. Aus wenigen Eingaben
-(Thema, Kategorie, Zielgruppe, Dauer) erzeugt die App über die Mistral-API ein Angebot mit
-Titel, Materialliste, Zielen, Vorbereitung und Schritten – optional zweisprachig
-(Deutsch/Englisch) und mit generierten Illustrationen. Ergebnisse landen in Postgres,
-lassen sich in einer Bibliothek durchsuchen und als PDF exportieren.
+**Angebote für die Kita, die nicht in der Mittagspause entstehen müssen.** Aus Thema, Zielgruppe und
+Dauer entwirft die App ein pädagogisches Angebot mit Titeln, Materialliste, Zielen, Vorbereitung und
+Ablauf — optional zweisprachig und mit Illustrationen. Ergebnisse liegen in einer durchsuchbaren
+Bibliothek und gehen als PDF mit.
+
+> **Status:** läuft intern im NAS (Port 4466), hängt nicht am Cloudflare-Tunnel und hat deshalb
+> keine öffentliche Adresse. Bildschirmfotos fehlen aus demselben Grund — der Login ist nicht von
+> außen erreichbar.
+
+## Was es löst
+
+Ein Angebot sauber zu schreiben kostet abends eine Stunde: Ziele, Material, Ablauf, Differenzierung.
+Der Kita-Planer nimmt die Eckdaten, liefert einen vollständigen Entwurf und hebt ihn für später auf —
+damit sich Angebote wiederfinden und wiederverwenden lassen, statt jedes Mal neu zu entstehen.
 
 ## Funktionen
+
+## Im Detail
 
 **Angebot erstellen** (`components/OfferForm.tsx`, `services/mistralService.ts`)
 
