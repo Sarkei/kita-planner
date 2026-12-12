@@ -5,9 +5,9 @@ Dauer entwirft die App ein pädagogisches Angebot mit Titeln, Materialliste, Zie
 Ablauf — optional zweisprachig und mit Illustrationen. Ergebnisse liegen in einer durchsuchbaren
 Bibliothek und gehen als PDF mit.
 
-> **Status:** läuft intern im NAS (Port 4466), hängt bewusst nicht am Cloudflare-Tunnel und hat
-> deshalb keine öffentliche Adresse. Die Bilder unten stammen aus der laufenden Instanz im
-> Docker-Netz — dafür braucht es keinen Tunnel.
+> **Status:** läuft im NAS (Container `kita-planner`, Port 4466) und ist über den Cloudflare-Tunnel
+> unter **https://demo-kita.nas-timgreen.com** erreichbar. **Ohne Anmeldung** — wer die Adresse
+> kennt, kann Angebote anlegen und löschen. Die Bilder unten stammen aus dieser Instanz.
 
 ![Neues Angebot am Rechner](docs/bilder/start-desktop-hell.png)
 
@@ -135,8 +135,9 @@ Alle Werte in `.env` (Vorlage `.env.example`); echte Schlüssel nicht committen.
 - **Gemischte Ordner.** Kleine Komponenten unter `components/`, Toasts und Test unter `src/components/`; `App.tsx` importiert beide Pfade.
 - **Testabdeckung.** Vitest ist auf `src/**/*.test.tsx` konfiguriert, vorhanden ist nur `Confirm.test.tsx`; Angebots- und PDF-Logik sind ungetestet.
 - **Bilder erneuern.** `scripts/shot-config.json` beschreibt die Fälle (Route, Breite, Theme);
-  `tools/shots.cjs` fotografiert sie. Weil die App intern läuft, geht der Weg über das
-  Docker-Netz statt über eine Domain:
+  `tools/shots.cjs` fotografiert sie. Der Weg über das Docker-Netz funktioniert auch dann, wenn
+  die öffentliche Adresse gerade nicht erreichbar ist (`basis` in der Konfiguration tauschen
+  gegen `https://demo-kita.nas-timgreen.com`):
 
   ```bash
   docker run --rm --network host \
