@@ -16,7 +16,9 @@
     <!-- Statusleiste in der Hintergrundfarbe, nicht im Akzent -->
     <meta name="theme-color" content="#0d1316" />
     <title>Kita-Planer AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Inter lokal (design/schrift.css) statt Google Fonts: kein fremder Host,
+         kein render-blockierendes Stylesheet. -->
+    <link rel="preload" href="/fonts/InterVariable.woff2?v=2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="bg-surface text-ink">
     <div id="root"></div>

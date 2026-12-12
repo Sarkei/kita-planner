@@ -1,0 +1,20 @@
+/* ==========================================================================
+   schrift.css — Inter als eigene Datei
+
+   Bis 2026-12-12 kam Inter über fonts.googleapis.com: vier Einzelgewichte
+   (400/500/600/700), fremder Host, render-blockierendes Stylesheet. Jetzt ein
+   lokaler 82-KB-Variablenschnitt, der 100–900 abdeckt (Latein plus
+   lateinische Ergänzung, erzeugt mit pyftsubset aus InterVariable.woff2,
+   Lizenz in public/fonts/OFL.txt).
+
+   Das Kit erzeugt farben.css und geruest.css — deshalb steht die Schrift hier
+   in einer eigenen Datei und nicht in einer der beiden.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable.woff2?v=2') format('woff2');
+}

@@ -97,18 +97,18 @@ const Malvorlagen: React.FC = () => {
   };
 
   /** Einzelne Vorlage als PDF herunterladen. */
-  const ladeEinzeln = (v: Malvorlage) => {
-    const doc = baueMalvorlagePdf(v);
+  const ladeEinzeln = async (v: Malvorlage) => {
+    const doc = await baueMalvorlagePdf(v);
     doc.save(`malvorlage-${v.id}.pdf`);
   };
 
   /** Alle gewählten in einer Datei. */
-  const ladeAuswahl = () => {
+  const ladeAuswahl = async () => {
     const liste = MALVORLAGEN.filter((v) => gewaehlt.includes(v.id));
     if (!liste.length) return;
     setLaeuft(true);
     try {
-      const doc = baueMalvorlagenPdf(liste);
+      const doc = await baueMalvorlagenPdf(liste);
       doc.save(`malvorlagen-${liste.length}.pdf`);
     } finally {
       setLaeuft(false);
@@ -116,8 +116,8 @@ const Malvorlagen: React.FC = () => {
   };
 
   /** Drucken: PDF im Browser öffnen, der Druckdialog kommt vom Browser. */
-  const druckeEinzeln = (v: Malvorlage) => {
-    const doc = baueMalvorlagePdf(v);
+  const druckeEinzeln = async (v: Malvorlage) => {
+    const doc = await baueMalvorlagePdf(v);
     const url = doc.output('bloburl');
     window.open(url, '_blank');
   };

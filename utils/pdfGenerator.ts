@@ -1,6 +1,33 @@
-import { jsPDF } from 'jspdf';
-import { OfferData, OfferCategory } from '../types';
+import { OfferCategory } from '../types';
+import type { OfferData } from '../types';
 import { preparationItemsForList } from './preparationFormat';
+
+/*
+ * jsPDF wiegt rund 350 KB und wird nur beim Export gebraucht. Deshalb liegt es
+ * in einem eigenen Paket und wird erst hier nachgeladen — vorher steckte es im
+ * Startpaket und jede geöffnete Seite lud es mit.
+ */
+type JsPdfDokument = import('jspdf').jsPDF;
+type JsPdfKlasse = typeof import('jspdf').jsPDF;
+type JsPdfOptionen = import('jspdf').jsPDFOptions;
+
+let jsPdfKlasse: JsPdfKlasse | null = null;
+let pdfBibliothek: Promise<void> | null = null;
+
+/** Lädt jsPDF beim ersten Export; danach ist es im Speicher. */
+function ladePdfBibliothek(): Promise<void> {
+  if (!pdfBibliothek) {
+    pdfBibliothek = import('jspdf').then((modul) => {
+      jsPdfKlasse = modul.jsPDF;
+    });
+  }
+  return pdfBibliothek;
+}
+
+function neuesPdf(optionen?: JsPdfOptionen): JsPdfDokument {
+  if (!jsPdfKlasse) throw new Error('PDF-Bibliothek ist noch nicht geladen');
+  return new jsPdfKlasse(optionen);
+}
 
 // Check if we're on mobile
 const isMobile = () => {
@@ -12,6 +39,8 @@ const isIOS = () => {
 };
 
 export const generatePDF = async (offer: OfferData): Promise<void> => {
+  await ladePdfBibliothek();
+
   const doc = (offer.input?.category === OfferCategory.KAMISHIBAI) && offer.kamishibaiScenes
     ? generateKamishibaiPDFDoc(offer)
     : generateStandardPDFDoc(offer);
@@ -64,8 +93,8 @@ export const generatePDF = async (offer: OfferData): Promise<void> => {
   }
 };
 
-const generateStandardPDFDoc = (offer: OfferData): jsPDF => {
-  const doc = new jsPDF();
+const generateStandardPDFDoc = (offer: OfferData): JsPdfDokument => {
+  const doc = neuesPdf();
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 20;
@@ -267,9 +296,9 @@ const generateStandardPDFDoc = (offer: OfferData): jsPDF => {
   return doc;
 };
 
-const generateKamishibaiPDFDoc = (offer: OfferData): jsPDF => {
+const generateKamishibaiPDFDoc = (offer: OfferData): JsPdfDokument => {
   // 1. Images Part (Landscape)
-  const doc = new jsPDF({ orientation: 'landscape' });
+  const doc = neuesPdf({ orientation: 'landscape' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   

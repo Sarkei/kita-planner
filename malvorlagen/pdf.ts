@@ -15,8 +15,32 @@
  * kräftig genug sein, dass ein Kind sie mit Buntstift nachfahren kann.
  */
 
-import { jsPDF } from 'jspdf';
 import type { Malvorlage } from './vorlagen';
+
+/*
+ * jsPDF wiegt rund 350 KB und wird nur beim Drucken gebraucht. Es liegt deshalb
+ * in einem eigenen Paket und wird erst beim ersten PDF nachgeladen.
+ */
+type JsPdfDokument = import('jspdf').jsPDF;
+type JsPdfKlasse = typeof import('jspdf').jsPDF;
+type JsPdfOptionen = import('jspdf').jsPDFOptions;
+
+let jsPdfKlasse: JsPdfKlasse | null = null;
+let pdfBibliothek: Promise<void> | null = null;
+
+function ladePdfBibliothek(): Promise<void> {
+  if (!pdfBibliothek) {
+    pdfBibliothek = import('jspdf').then((modul) => {
+      jsPdfKlasse = modul.jsPDF;
+    });
+  }
+  return pdfBibliothek;
+}
+
+function neuesPdf(optionen?: JsPdfOptionen): JsPdfDokument {
+  if (!jsPdfKlasse) throw new Error('PDF-Bibliothek ist noch nicht geladen');
+  return new jsPdfKlasse(optionen);
+}
 
 const A4_BREITE = 210;
 const A4_HOEHE = 297;
@@ -39,7 +63,7 @@ const HILFS_MM = 0.25;
  * Bewusst kein vollständiger SVG-Interpreter: was nicht vorkommt, wird
  * gemeldet statt still falsch gezeichnet.
  */
-function zeichnePfad(doc: jsPDF, pfad: string, sx: number, sy: number, basis: number): void {
+function zeichnePfad(doc: JsPdfDokument, pfad: string, sx: number, sy: number, basis: number): void {
   // Token zerlegen: Buchstaben und Zahlen
   const teile = pfad.match(/[MmLlHhVvCcZzAa]|-?\d*\.?\d+/g) ?? [];
   let i = 0;
@@ -176,7 +200,7 @@ function zeichnePfad(doc: jsPDF, pfad: string, sx: number, sy: number, basis: nu
  * Der Hinweis wird bewusst klein gesetzt — auf einer Malvorlage soll das Kind
  * malen, nicht die Lehrkraft lesen.
  */
-function kopf(doc: jsPDF, titel: string, hinweis: string): number {
+function kopf(doc: JsPdfDokument, titel: string, hinweis: string): number {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(30, 30, 30);
@@ -196,7 +220,7 @@ function kopf(doc: jsPDF, titel: string, hinweis: string): number {
 }
 
 /** Fußzeile: Name und Datum zum Ausfüllen, dazu ein kleiner Hinweis. */
-function fuss(doc: jsPDF): void {
+function fuss(doc: JsPdfDokument): void {
   const y = A4_HOEHE - 14;
   doc.setDrawColor(190, 190, 190);
   doc.setLineWidth(HILFS_MM);
@@ -218,7 +242,7 @@ function fuss(doc: jsPDF): void {
  * mit viel Leerraum oben (Haus vom Nikolaus) wird die Höhe entsprechend
  * begrenzt, damit nichts über den Rand läuft.
  */
-function zeichnungsSeite(doc: jsPDF, vorlage: Malvorlage, oben: number): void {
+function zeichnungsSeite(doc: JsPdfDokument, vorlage: Malvorlage, oben: number): void {
   const platzBreite = A4_BREITE - 2 * RAND;
   const platzHoehe = A4_HOEHE - oben - 26;
 
@@ -251,7 +275,7 @@ function zeichnungsSeite(doc: jsPDF, vorlage: Malvorlage, oben: number): void {
  * nicht gefüllt. Das ist der Grund, warum hier keine Bilddatei nötig ist und
  * der Druck trotzdem scharf bleibt.
  */
-function zeichenSeite(doc: jsPDF, vorlage: Malvorlage, oben: number): void {
+function zeichenSeite(doc: JsPdfDokument, vorlage: Malvorlage, oben: number): void {
   const zeichen = vorlage.zeichen ?? 'A';
   const platzBreite = A4_BREITE - 2 * RAND;
 
@@ -324,7 +348,7 @@ function zeichenSeite(doc: jsPDF, vorlage: Malvorlage, oben: number): void {
 /* ------------------------------------------------------- Rechenvorlagen */
 
 /** Rechenzeilen mit Platz für den Rechenweg. */
-function rechenSeite(doc: jsPDF, vorlage: Malvorlage, oben: number): void {
+function rechenSeite(doc: JsPdfDokument, vorlage: Malvorlage, oben: number): void {
   const plus = vorlage.id.includes('plus');
   const zeilen = 10;
   const abstand = (A4_HOEHE - oben - 40) / zeilen;
@@ -368,7 +392,7 @@ function rechenSeite(doc: jsPDF, vorlage: Malvorlage, oben: number): void {
 }
 
 /** Zählbilder: Gruppen von Punkten, Zahl darunter eintragen. */
-function zaehlSeite(doc: jsPDF, _vorlage: Malvorlage, oben: number): void {
+function zaehlSeite(doc: JsPdfDokument, _vorlage: Malvorlage, oben: number): void {
   const gruppen = [3, 5, 2, 6, 4, 7];
   const spalten = 2;
   const feldBreite = (A4_BREITE - 2 * RAND) / spalten;
@@ -404,7 +428,7 @@ function zaehlSeite(doc: jsPDF, _vorlage: Malvorlage, oben: number): void {
 /* ------------------------------------------------------- Schwungübungen */
 
 /** Schwunglinien zum Nachfahren — Vorübung fürs Schreiben. */
-function schwungSeite(doc: jsPDF, _vorlage: Malvorlage, oben: number): void {
+function schwungSeite(doc: JsPdfDokument, _vorlage: Malvorlage, oben: number): void {
   const muster: Array<(t: number) => number> = [
     (t) => Math.sin(t * Math.PI * 4) * 6, // Welle
     (t) => ((t * 6) % 1 < 0.5 ? ((t * 6) % 1) * 2 - 0.5 : -(1 - ((t * 6) % 1) * 2) + 0.5) * 8, // Zickzack
@@ -460,8 +484,9 @@ function schwungSeite(doc: jsPDF, _vorlage: Malvorlage, oben: number): void {
  * wenn eine Gruppe von acht Kindern dasselbe Bild malen soll und man Papier
  * sparen will.
  */
-export function baueMalvorlagePdf(vorlage: Malvorlage, optionen: { mehrfach?: number } = {}): jsPDF {
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+export async function baueMalvorlagePdf(vorlage: Malvorlage, optionen: { mehrfach?: number } = {}): Promise<JsPdfDokument> {
+  await ladePdfBibliothek();
+  const doc = neuesPdf({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const oben = kopf(doc, vorlage.titel, vorlage.hinweis);
 
   if (vorlage.kategorie === 'rechnen') {
@@ -480,8 +505,9 @@ export function baueMalvorlagePdf(vorlage: Malvorlage, optionen: { mehrfach?: nu
 }
 
 /** Mehrere Vorlagen in einer Datei — eine Seite je Vorlage. */
-export function baueMalvorlagenPdf(vorlagen: Malvorlage[]): jsPDF {
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+export async function baueMalvorlagenPdf(vorlagen: Malvorlage[]): Promise<JsPdfDokument> {
+  await ladePdfBibliothek();
+  const doc = neuesPdf({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   vorlagen.forEach((v, i) => {
     if (i > 0) doc.addPage();
     const oben = kopf(doc, v.titel, v.hinweis);

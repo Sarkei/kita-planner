@@ -10,6 +10,7 @@
    Kit-Farben überschrieben, deshalb sah die App anders aus als die übrigen.
    ========================================================================== */
 
+@import './design/schrift.css';
 @import './design/farben.css';
 @import './design/geruest.css';
 

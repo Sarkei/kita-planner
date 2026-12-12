@@ -77,7 +77,7 @@ const kaputt: string[] = [];
 
 for (const v of MALVORLAGEN) {
   try {
-    const doc = baueMalvorlagePdf(v);
+    const doc = await baueMalvorlagePdf(v);
     const { seiten, bytes } = pdfInfo(doc);
     kleinste = Math.min(kleinste, bytes);
     groesste = Math.max(groesste, bytes);
@@ -97,7 +97,7 @@ console.log(`      Größe je PDF: ${kleinste}–${groesste} Bytes`);
 const sammlung = MALVORLAGEN.filter((v) =>
   ['fest-nikolaus-haus', 'tier-katze', 'buchstabe-m', 'rechnen-plus-bis-10'].includes(v.id),
 );
-const mehr = baueMalvorlagenPdf(sammlung);
+const mehr = await baueMalvorlagenPdf(sammlung);
 const info = pdfInfo(mehr);
 pruefe('Sammlung: eine Seite je Vorlage', info.seiten === sammlung.length, `${info.seiten} Seiten für ${sammlung.length} Vorlagen`);
 pruefe('Sammlung: Datei nicht leer', info.bytes > 3000, `${info.bytes} Bytes`);
@@ -115,7 +115,7 @@ const beispiele: Array<[string, Malvorlage]> = [
 ];
 for (const [name, v] of beispiele) {
   if (!v) continue;
-  writeFileSync(`/tmp/malvorlage-${name}.pdf`, Buffer.from(baueMalvorlagePdf(v).output('arraybuffer')));
+  writeFileSync(`/tmp/malvorlage-${name}.pdf`, Buffer.from((await baueMalvorlagePdf(v)).output('arraybuffer')));
 }
 console.log('\nBeispiele geschrieben: /tmp/malvorlage-*.pdf');
 

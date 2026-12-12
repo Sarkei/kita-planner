@@ -228,16 +228,25 @@ if (webRoot) {
            * neu. Das Muster deckt beide Formen ab.
            */
           const gehasht = /[-.][A-Za-z0-9_-]{8,}\.(js|css)$/.test(name);
+          /*
+           * Schrift und Symbole tragen keinen Hash, aendern sich aber praktisch
+           * nie. Ohne Cache lud jeder Aufruf die 82-KB-Schrift neu. 30 Tage sind
+           * der Kompromiss: schnell, und ein neues Symbol ist spaetestens nach
+           * einem Monat ueberall da.
+           */
+          const dauerhaft = pfad.split(path.sep).includes('fonts') || /\.(png|webp|svg|ico)$/i.test(name);
           const ohneCache =
             name === 'index.html' ||
             name === 'sw.js' ||
             name.endsWith('.webmanifest') ||
-            !gehasht; // kein Hash im Namen -> nicht cachen
+            (!gehasht && !dauerhaft); // weder Hash noch dauerhaft -> nicht cachen
 
           if (ohneCache) {
             res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
             res.setHeader('Pragma', 'no-cache');
             res.setHeader('Expires', '0');
+          } else if (!gehasht) {
+            res.setHeader('Cache-Control', 'public, max-age=2592000');
           } else {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
           }
