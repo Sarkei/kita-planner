@@ -182,7 +182,7 @@ const OfferForm: React.FC<OfferFormProps> = ({ onSubmit, isGenerating }) => {
          * Knopf dieser Seite 578px unter dem ersten Bild (gemessen bei 390x844):
          * man füllt das Formular aus und findet den Abschluss nicht.
          */}
-        <div className="sticky bottom-0 -mx-4 mt-4 border-t border-line bg-surface/95 px-4 pb-3 pt-3 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="k-aktionsleiste sticky bottom-0 -mx-4 mt-4 border-t border-line bg-surface/95 px-4 pb-3 pt-3 backdrop-blur sm:-mx-6 sm:px-6">
             <button
             type="submit"
             disabled={isGenerating}
