@@ -68,7 +68,7 @@ TEILE_KLEIN = [
 NAME = "Kita-Planner"
 KURZ = "Kita"
 BESCHREIBUNG = "Dienstplan, Kinder und Organisation in der Kita."
-MIT_ANDROID = False
+MIT_ANDROID = True
 
 
 def _mische(a, b, t: float):
@@ -360,6 +360,7 @@ def main() -> None:
     print("public/icon.svg, public/favicon.svg")
 
     speichern(icon(anteil=0.76), DESKTOP / "icon.png", 512)
+    speichern(icon(anteil=0.76), TWA / "store_icon.png", 512)
 
     manifest_schreiben()
     twa_manifest_anpassen()
