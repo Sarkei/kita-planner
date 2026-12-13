@@ -15,13 +15,14 @@
  */
 
 import React from 'react';
+import { Library, Palette, Sparkles } from 'lucide-react';
 import { AppShell } from '../design/AppShell';
 
 /** Die Navigationspunkte der App. */
 const PUNKTE = [
-  { id: 'generator', label: 'Generator' },
-  { id: 'bibliothek', label: 'Bibliothek' },
-  { id: 'malvorlagen', label: 'Malvorlagen' },
+  { id: 'generator', label: 'Generator', icon: <Sparkles size={20} /> },
+  { id: 'bibliothek', label: 'Bibliothek', icon: <Library size={20} /> },
+  { id: 'malvorlagen', label: 'Malvorlagen', kurz: 'Malvorlagen', icon: <Palette size={20} /> },
 ];
 
 interface LayoutProps {
