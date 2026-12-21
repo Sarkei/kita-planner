@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,12 +9,13 @@
     -->
     <script>
       try {
+        // Hell ist der Standard (Tims Design-Regel), dunkel nur nach ausdruecklicher Wahl.
         var t = localStorage.getItem('design.theme');
-        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
       } catch (e) {}
     </script>
     <!-- Statusleiste in der Hintergrundfarbe, nicht im Akzent -->
-    <meta name="theme-color" content="#0d1316" />
+    <meta name="theme-color" content="#f1f6f8" />
     <title>Kita-Planer AI</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261212" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261212" />

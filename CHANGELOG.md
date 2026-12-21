@@ -4,6 +4,18 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [SemVer](https://semver.org/lang/de/).
 
+## [1.1.0] — 21.12.2026
+
+### Geändert
+- **Hell ist der Startzustand**, dunkel bleibt über die Einstellungen wählbar und dauerhaft
+  gespeichert (Design-Regel von Tim, einheitlich über alle Apps; vorher dunkel als Standard).
+
+### Entfernt
+- push-keys.env aus dem Repository genommen: Die Datei wird von dieser App nirgends
+  referenziert (Template-Rest) und enthielt VAPID-Schlüssel. Das verwendete Exemplar
+  liegt weiterhin sicher im Budget-Stack (Rechte 600); der Eintrag bleibt in der
+  Git-Historie dieses privaten Repos erreichbar.
+
 ## [Unreleased]
 
 ## [1.0.7] — 13.12.2026
